@@ -35,8 +35,11 @@ fn setup(
     ));
 
     // Spinner
+    let mut torus = Mesh::from(Torus::default());
+    let cuboid = Mesh::from(Cuboid::default());
+    let _ = torus.merge(&cuboid);
     commands.spawn((
-        Mesh3d(meshes.add(Cuboid::default())),
+        Mesh3d(meshes.add(torus)),
         MeshMaterial3d(materials.add(Color::srgb(0.2, 0.2, 0.7))),
         Transform::from_xyz(0.0, 0.5, 0.0),
         Spinner,
